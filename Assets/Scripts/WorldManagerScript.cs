@@ -26,7 +26,7 @@ public class WorldManagerScript : MonoBehaviour
         // Sumar i limitar al rang -1 / +1
         worldState = Mathf.Clamp(worldState + amount, -1f, 1f);
 
-        // Si ha canviat, avisar a qui està escoltant
+        // Si ha canviat avisar a qui està escoltant
         if (worldState != previousState)
         {
             Debug.Log("World state: " + worldState);
