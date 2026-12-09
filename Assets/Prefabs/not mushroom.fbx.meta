@@ -1,19 +1,9 @@
 fileFormatVersion: 2
-guid: a9523a6b8df111841b89f2d662111ee3
+guid: 8f1f8259a5364e44aa7c47b4d1c760d1
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: LightRed
-    second: {fileID: 2100000, guid: 186833e9349894d0b9b610dd3a7104fa, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: White
-    second: {fileID: 2100000, guid: 872c94d67e19b4c1f97bcc4911030f47, type: 2}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0
