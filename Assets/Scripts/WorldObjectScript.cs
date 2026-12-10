@@ -15,22 +15,25 @@ public class WorldObjectScript : MonoBehaviour
     public ParticleSystem utopicParticlesPrefab;
     public ParticleSystem dystopicParticlesPrefab;
 
-    // Mida en cada estat (1 = mida original, 1.5 = més gran, 0.6 = més petit)
+    // Mida en cada estat (1 = mida original) i velocitat del canvi
     public float utopicScale = 1f;
     public float dystopicScale = 1f;
+    public float scaleSpeed = 3f;
 
     Renderer objectRenderer;
     ParticleSystem utopicParticles;
     ParticleSystem dystopicParticles;
     Vector3 originalScale;
+    Vector3 targetScale;
 
     void Start()
     {
         // Agafar el Renderer i guardar la mida original
         objectRenderer = GetComponentInChildren<Renderer>();
         originalScale = transform.localScale;
+        targetScale = originalScale;
 
-        // Punt just a dalt de l'objecte (centre en X/Z, part més alta en Y)
+        // Punt just a dalt de l'objecte
         Bounds bounds = objectRenderer.bounds;
         Vector3 topPosition = new Vector3(bounds.center.x, bounds.max.y, bounds.center.z);
 
@@ -38,11 +41,15 @@ public class WorldObjectScript : MonoBehaviour
         utopicParticles = Instantiate(utopicParticlesPrefab, topPosition, Quaternion.identity, transform);
         dystopicParticles = Instantiate(dystopicParticlesPrefab, topPosition, Quaternion.identity, transform);
 
-        // Aplicar l'estat inicial
+        // Aplicar l'estat inicial i escoltar l'event
         UpdateState(0f);
-
-        // Escoltar l'event del WorldManager
         WorldManagerScript.Instance.OnWorldStateChanged.AddListener(UpdateState);
+    }
+
+    void Update()
+    {
+        // Canviar de mida a poc a poc cap a la mida objectiu
+        transform.localScale = Vector3.Lerp(transform.localScale, targetScale, scaleSpeed * Time.deltaTime);
     }
 
     // Decidir l'estat i canviar materials, partícules i mida
@@ -50,7 +57,6 @@ public class WorldObjectScript : MonoBehaviour
     {
         float threshold = level * 0.2f - 0.01f;
 
-        // Apagar les dues partícules i després encendre la que toqui
         utopicParticles.Stop();
         dystopicParticles.Stop();
 
@@ -58,18 +64,18 @@ public class WorldObjectScript : MonoBehaviour
         {
             objectRenderer.materials = dystopicMaterials;
             dystopicParticles.Play();
-            transform.localScale = originalScale * dystopicScale;
+            targetScale = originalScale * dystopicScale;
         }
         else if (worldState >= threshold)
         {
             objectRenderer.materials = utopicMaterials;
             utopicParticles.Play();
-            transform.localScale = originalScale * utopicScale;
+            targetScale = originalScale * utopicScale;
         }
         else
         {
             objectRenderer.materials = neutralMaterials;
-            transform.localScale = originalScale;
+            targetScale = originalScale;
         }
     }
 }
