@@ -11024,6 +11024,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e73363a146e204d21a420766af8a8737, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkyboxScript
+  neutralSkybox: {fileID: 2100000, guid: d9dca9ae1786c394f9e79c637aa9a7bf, type: 2}
+  utopicSkybox: {fileID: 2100000, guid: 72deae4d18418f94688abef8e8483df0, type: 2}
+  dystopicSkybox: {fileID: 2100000, guid: 2039a0ad0a9d05549928b70362f54902, type: 2}
 --- !u!1001 &1502813396
 PrefabInstance:
   m_ObjectHideFlags: 0

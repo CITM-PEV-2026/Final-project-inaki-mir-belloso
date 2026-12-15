@@ -24,7 +24,6 @@ public class SkyboxScript : MonoBehaviour
         else
             RenderSettings.skybox = neutralSkybox;
 
-        // Actualitzar la il·luminació ambiental segons el nou skybox
-        DynamicGI.UpdateEnvironment();
+       
     }
 }
