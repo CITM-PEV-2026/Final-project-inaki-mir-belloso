@@ -5,7 +5,7 @@ public class PlayerControllerScript : MonoBehaviour
 {
     public float walkSpeed = 2f;
     public float runSpeed = 6f;
-    public float rotationSpeed = 15f;
+    public float rotationSpeed = 10f;
     public float jumpHeight = 1.2f;
     public float gravity = -20f;
 
@@ -16,6 +16,7 @@ public class PlayerControllerScript : MonoBehaviour
 
     float verticalVelocity;
 
+    // Buscar components i crear l'input
     void Awake()
     {
         controller = GetComponent<CharacterController>();
@@ -37,11 +38,11 @@ public class PlayerControllerScript : MonoBehaviour
 
     void Update()
     {
-        // Llegir tecles WASD i shift
+        // Llegir input
         Vector2 input = inputActions.Player.Move.ReadValue<Vector2>();
         bool sprint = inputActions.Player.Sprint.IsPressed();
 
-        // Eixos de la càmara en horitzontal
+        // Eixos de la càmera en horitzontal
         Vector3 forward = cameraTransform.forward;
         Vector3 right = cameraTransform.right;
         forward.y = 0;
@@ -49,33 +50,24 @@ public class PlayerControllerScript : MonoBehaviour
         forward.Normalize();
         right.Normalize();
 
-        // El personatge mira sempre on apunta el mouse
-        Quaternion targetRotation = Quaternion.LookRotation(forward);
-        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
-
-        // Direcció de moviment
+        // Direcció de moviment relativa a la càmera
         Vector3 direction = (forward * input.y + right * input.x).normalized;
-        
+
+        // Velocitat, valor d'animació i rotació
         float speed = 0;
-        
-        // 0 = idle 0.5 = walk 1 = run
-        float animSpeed = 0;   
+        float animSpeed = 0;   // 0 = idle, 0.5 = walk, 1 = run
 
         if (direction != Vector3.zero)
         {
-            if (sprint)
-            {
-                speed = runSpeed;
-                animSpeed = 1f;
-            }
-            else
-            {
-                speed = walkSpeed;
-                animSpeed = 0.5f;
-            }
+            speed = sprint ? runSpeed : walkSpeed;
+            animSpeed = sprint ? 1f : 0.5f;
+
+            // Girar suaument cap a on camina (estil GTA)
+            Quaternion targetRotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
         }
 
-        // Gravetat i saltar si està al terra
+        // Gravetat i salt
         if (controller.isGrounded)
         {
             verticalVelocity = -2f;
@@ -88,12 +80,12 @@ public class PlayerControllerScript : MonoBehaviour
         }
         verticalVelocity += gravity * Time.deltaTime;
 
-        // Aplicar el moviment al CharacterController
+        // Moure
         Vector3 move = direction * speed;
         move.y = verticalVelocity;
         controller.Move(move * Time.deltaTime);
 
-        // Enviar la velocitat a l'animator
+        // Animació de locomoció
         animator.SetFloat("Speed", animSpeed, 0.1f, Time.deltaTime);
     }
 }

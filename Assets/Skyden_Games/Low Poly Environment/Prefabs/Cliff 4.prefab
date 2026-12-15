@@ -127,11 +127,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldObjectScript
   level: 1
-  neutralMaterials: []
-  utopicMaterials: []
-  dystopicMaterials: []
-  normalModel: {fileID: 0}
-  dystopicModel: {fileID: 0}
+  utopicModelPrefab: {fileID: 0}
+  dystopicModelPrefab: {fileID: 0}
+  swapDuration: 0.25
+  swapEffectPrefab: {fileID: 0}
+  neutralMaterials:
+  - {fileID: 2100000, guid: db0be5f8db42824419a59c4c7fce7a80, type: 2}
+  utopicMaterials:
+  - {fileID: 2100000, guid: a6f26e7460678fd4d9fcabc264021d54, type: 2}
+  dystopicMaterials:
+  - {fileID: 2100000, guid: 426db566c70dbcf4f8c29e9308ec66a5, type: 2}
   utopicParticlesPrefab: {fileID: 0}
   dystopicParticlesPrefab: {fileID: 0}
   utopicScale: 1

@@ -1,51 +1,58 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class ThirdPersonCameraScript : MonoBehaviour
 {
     public Transform target;
-    public float distance = 4f;
-    public float height = 0.5f;
+    public InputActionReference look;
+
+    public float distance = 6f;
     public float sensitivity = 0.1f;
-    public float minPitch = -30f;
-    public float maxPitch = 70f;
 
-    InputSystem_Actions inputActions;
-    float yaw;
-    float pitch;
+    public float minY = -30f;
+    public float maxY = 70f;
 
-    void Awake()
+    private float rotationX = 0f;
+    private float rotationY = 15f;
+
+    private void OnEnable()
     {
-        inputActions = new InputSystem_Actions();
+        look.action.Enable();
     }
 
-    void OnEnable()
+    private void OnDisable()
     {
-        inputActions.Player.Enable();
-        // Bloqueja el cursor al centre
+        look.action.Disable();
+    }
+
+    private void Start()
+    {
         Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
-    void OnDisable()
+    private void LateUpdate()
     {
-        inputActions.Player.Disable();
-        Cursor.lockState = CursorLockMode.None;
-    }
+        if (target == null || look == null)
+            return;
 
-    // LateUpdate s'executa després de que el Player s'hagi mogut
-    void LateUpdate()
-    {
-        // Llegir el mouse y acumular el gir horitzontal i vertical
-        Vector2 look = inputActions.Player.Look.ReadValue<Vector2>();
+        Vector2 mouse = look.action.ReadValue<Vector2>();
 
-        yaw += look.x * sensitivity;
-        pitch -= look.y * sensitivity;
-        pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
+        rotationX += mouse.x * sensitivity;
+        rotationY -= mouse.y * sensitivity;
 
-        // Colocar la càmara darrera del target orbitant segons el mouse
-        Quaternion rotation = Quaternion.Euler(pitch, yaw, 0);
-        Vector3 pivot = target.position + Vector3.up * height;
+        rotationY = Mathf.Clamp(rotationY, minY, maxY);
 
-        transform.position = pivot - rotation * Vector3.forward * distance;
+        Quaternion rotation = Quaternion.Euler(
+            rotationY,
+            rotationX,
+            0f
+        );
+
+        Vector3 position = target.position -
+                           (rotation * Vector3.forward * distance);
+
+        transform.position = position;
         transform.rotation = rotation;
     }
 }
