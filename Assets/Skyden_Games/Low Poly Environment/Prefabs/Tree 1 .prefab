@@ -130,6 +130,7 @@ MonoBehaviour:
   neutralMaterials: []
   utopicMaterials: []
   dystopicMaterials: []
+  dystopicModel: {fileID: 919132149155446097, guid: 4aa69e6c4ca297548a2a1f6cd9b0a572, type: 3}
   utopicParticlesPrefab: {fileID: 0}
   dystopicParticlesPrefab: {fileID: 0}
   utopicScale: 1

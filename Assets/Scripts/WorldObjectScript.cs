@@ -11,6 +11,10 @@ public class WorldObjectScript : MonoBehaviour
     public Material[] utopicMaterials;
     public Material[] dystopicMaterials;
 
+    // Canvi de model en l'estat distòpic (opcional, deixar buit si no en té)
+    public GameObject normalModel;
+    public GameObject dystopicModel;
+
     // Prefabs de partícules (des de la carpeta Assets/Particles)
     public ParticleSystem utopicParticlesPrefab;
     public ParticleSystem dystopicParticlesPrefab;
@@ -52,7 +56,7 @@ public class WorldObjectScript : MonoBehaviour
         transform.localScale = Vector3.Lerp(transform.localScale, targetScale, scaleSpeed * Time.deltaTime);
     }
 
-    // Decidir l'estat i canviar materials, partícules i mida
+    // Decidir l'estat i canviar materials, model, partícules i mida
     void UpdateState(float worldState)
     {
         float threshold = level * 0.2f - 0.01f;
@@ -63,19 +67,31 @@ public class WorldObjectScript : MonoBehaviour
         if (worldState <= -threshold)
         {
             objectRenderer.materials = dystopicMaterials;
+            ShowDystopicModel(true);
             dystopicParticles.Play();
             targetScale = originalScale * dystopicScale;
         }
         else if (worldState >= threshold)
         {
             objectRenderer.materials = utopicMaterials;
+            ShowDystopicModel(false);
             utopicParticles.Play();
             targetScale = originalScale * utopicScale;
         }
         else
         {
             objectRenderer.materials = neutralMaterials;
+            ShowDystopicModel(false);
             targetScale = originalScale;
         }
+    }
+
+    // Activar un model o l'altre (només si l'objecte té model distòpic)
+    void ShowDystopicModel(bool show)
+    {
+        if (dystopicModel == null) return;
+
+        normalModel.SetActive(!show);
+        dystopicModel.SetActive(show);
     }
 }
